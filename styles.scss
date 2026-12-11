@@ -42,3 +42,6 @@ figure figcaption { color: #9aa3b0; }
 img.profile-photo { width: 210px; height: 210px; object-fit: cover; border-radius: 50%; border: 3px solid #2a2f37; }
 .home-text { flex: 1; }
 @media (max-width: 640px) { .home-intro { flex-direction: column; align-items: center; } }
+
+/* Animations in the teaching notebooks: scale to the page width */
+.cell-output-display video { max-width: 100%; height: auto; }

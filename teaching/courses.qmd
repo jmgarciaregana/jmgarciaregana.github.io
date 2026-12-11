@@ -5,19 +5,19 @@ title-block-banner: ../images/header-fluctuations.jpg
 
 ## Courses
 
-::: {.pub-list}
-- **Plasma Physics: Kinetic Theory of Plasma Waves.** [European Master of Science in Nuclear Fusion and Engineering Physics](https://www.em-master-fusion.org/) and Ph.D. Programme *Plasma Physics and Nuclear Fusion*, Universidad Carlos III de Madrid (UC3M). Since 2019, about 2 ECTS per year.
-:::
+Since 2019 I have taught the block on kinetic theory of plasma waves and collisions of the course *Plasma Physics*, which is part of the first-year curriculum of the [European Master of Science in Nuclear Fusion and Engineering Physics (FUSION-EP)](https://www.em-master-fusion.org/) and of the [Ph.D. Programme in Plasma Physics and Nuclear Fusion](https://www.uc3m.es/phdprogram/plasma-physics-nuclear-fusion) at Universidad Carlos III de Madrid (UC3M).
 
-## Ph.D. programme
-
-Since 2024 I am a member of the academic committee of the Ph.D. programme *Plasma Physics and Nuclear Fusion* at Universidad Carlos III de Madrid (UC3M).
+Below you can find the teaching resources discussed in class.
 
 ## Teaching resources
 
-[Interactive tools](tools/index.qmd) for the course on kinetic theory of plasma waves: Python notebooks that run in the browser with Google Colab.
+[Interactive tools](tools/index.qmd): Python notebooks that run in the browser with Google Colab.
 
 - [Cold plasma dispersion relation](tools/cold-plasma.ipynb)
 - [Hot plasma dispersion relation](tools/hot-plasma.ipynb)
 - [Landau damping](tools/landau-damping.ipynb)
 - [What does a gyrating particle see?](tools/flr-particle.ipynb) (finite Larmor radius effects)
+
+## Ph.D. programme
+
+Since 2024 I am a member of the academic committee of the Ph.D. programme *Plasma Physics and Nuclear Fusion* at Universidad Carlos III de Madrid (UC3M).
