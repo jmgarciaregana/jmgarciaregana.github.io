@@ -1,0 +1,18 @@
+---
+title: "Teaching"
+title-block-banner: ../images/header-fluctuations.jpg
+---
+
+## Courses
+
+::: {.pub-list}
+- **Plasma Physics: Kinetic Theory of Plasma Waves.** [European Master of Science in Nuclear Fusion and Engineering Physics](https://www.em-master-fusion.org/) and Ph.D. Programme *Plasma Physics and Nuclear Fusion*, Universidad Carlos III de Madrid (UC3M). Since 2019, about 2 ECTS per year.
+:::
+
+## Ph.D. programme
+
+Since 2024 I am a member of the academic committee of the Ph.D. programme *Plasma Physics and Nuclear Fusion* at Universidad Carlos III de Madrid (UC3M).
+
+## Teaching resources
+
+Lecture notes, problem sets and other material for the courses above will be made available here.

@@ -1,5 +1,5 @@
 ---
-title: "Ph.D. project (open)"
+title: "Ph.D. projects"
 title-block-banner: ../images/header-fluctuations.jpg
 ---
 

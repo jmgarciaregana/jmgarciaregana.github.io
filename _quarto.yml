@@ -16,16 +16,16 @@ website:
             href: research/index.qmd
           - text: Publications
             href: research/publications.qmd
-          - text: Conferences and workshops
-            href: research/conferences.qmd
-      - text: Students
+      - text: Teaching & Supervision
         menu:
           - text: Overview
-            href: students/index.qmd
-          - text: Ph.D. project (open)
-            href: students/phd-project.qmd
-          - text: Master and Ph.D. theses
-            href: students/theses.qmd
+            href: teaching/index.qmd
+          - text: Teaching
+            href: teaching/courses.qmd
+          - text: Supervised theses
+            href: teaching/theses.qmd
+          - text: Ph.D. projects
+            href: teaching/phd-projects.qmd
       - icon: envelope
         href: mailto:jose.regana@ciemat.es
         aria-label: E-mail

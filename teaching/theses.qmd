@@ -1,0 +1,28 @@
+---
+title: "Supervised theses"
+title-block-banner: ../images/header-potential.jpg
+---
+
+If you are interested in kinetic theory, numerical simulation, programming, complex systems, turbulence, fusion energy, and more, and you want to carry out your Master's or Ph.D. research at the Theory Unit of the [National Fusion Laboratory](http://www.fusion.ciemat.es/) at CIEMAT, feel free to [contact me](mailto:jose.regana@ciemat.es). Master's and Ph.D. theses can be carried out within several postgraduate programmes. Below are the theses I have supervised or am currently supervising.
+
+## Ph.D. theses
+
+::: {.pub-list}
+- **Optimisation of turbulence in stellarators** (thesis topic). Claudia Salcuni. Supervisors: J. M. García-Regaña and E. Sánchez. 2025–present (ongoing).
+- **Simulations of turbulent heat and particle transport in stellarator plasmas.** Dr. Hanne Thienpondt. Supervisors: J. M. García-Regaña and I. Calvo. 2021–2025. Defended on 29 October 2025. Grade: *Sobresaliente cum laude*.
+- **Plasma turbulence simulations in the stellarator Wendelstein 7-X: comparisons between codes and with experimental measurements.** Dr. Antonio González Jerez. Supervisors: J. M. García-Regaña and I. Calvo. 2019–2025. Defended on 22 April 2025. Grade: *Sobresaliente cum laude*.
+:::
+
+## Master's theses
+
+::: {.pub-list}
+- **Impact of 3D perturbations in gyrokinetic instabilities and turbulence in tokamaks.** Rocío Ponsoda Orgilés. Supervisor: J. M. García-Regaña. [Máster Interuniversitario en Física Nuclear](https://www.ucm.es/estudios/master-fisicanuclear), 2025/2026. Grade: 9.2/10.
+- **Gyrokinetic-code simulation of electromagnetic micro-instabilities in stellarators.** Javier Zambrano Zambrano. Supervisors: E. Sánchez and J. M. García-Regaña. [Máster Interuniversitario en Física Nuclear](https://www.ucm.es/estudios/master-fisicanuclear), 2026. Grade: 9.5/10.
+- **Turbulent transport in multi-species stellarator plasmas.** Diego Fernández Roche. Supervisor: J. M. García-Regaña. Máster en Física del Universo: Cosmología, Astrofísica, Partículas y Astropartículas (Universidad de Zaragoza), 2025/2026. Grade: 9.5/10.
+- **Effect of the charge and mass of impurities on the turbulence of the stellarator Wendelstein 7-X.** Carlos Galindo Morata. Supervisor: J. M. García-Regaña. [Máster Interuniversitario en Física Nuclear](https://www.ucm.es/estudios/master-fisicanuclear), 2024. Grade: 9.2/10.
+- **Role of the plasma pressure on density-gradient-driven electrostatic turbulence in stellarators.** José Ángel Capitán García. Supervisors: J. M. García-Regaña and I. Calvo. [Máster Interuniversitario en Física Nuclear](https://www.ucm.es/estudios/master-fisicanuclear) (Universidad Autónoma de Madrid), 2023. Grade: 10/10.
+- **Gyrokinetic stability and turbulence in different density regimes of the stellarator W7-X.** Hanne Thienpondt. Supervisors: J. M. García-Regaña and I. Calvo. [European Master of Science in Nuclear Fusion and Engineering Physics](https://www.em-master-fusion.org/) (Ghent University), 2019. Grade: 18/20.
+- **On-surface variations of the neoclassical electrostatic potential in the TJ-II stellarator: dependence on the magnetic configuration.** Alejandro Gardel Mateo. Supervisor: J. M. García-Regaña. [Máster Interuniversitario en Física Nuclear](https://www.ucm.es/estudios/master-fisicanuclear) (Universidad Complutense de Madrid), 2019. Grade: *Sobresaliente*.
+- **Electron Cyclotron Current Drive and its impact on the Alfvén continuum.** Antonio González Jerez. Supervisors: J. M. García-Regaña and Á. Cappa. [Máster Interuniversitario en Física Nuclear](https://www.ucm.es/estudios/master-fisicanuclear) (Universidad Complutense de Madrid), 2018. Grade: *Sobresaliente*.
+- **Advanced neoclassical impurity transport modelling with its experimental comparison for TJ-II.** Mohamed Ezzat Mostafa. Supervisor: J. M. García-Regaña. [European Master of Science in Nuclear Fusion and Engineering Physics](https://www.em-master-fusion.org/) (Universidad Carlos III de Madrid), 2018. Grade: 8.5/10.
+:::

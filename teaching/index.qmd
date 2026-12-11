@@ -1,0 +1,10 @@
+---
+title: "Teaching & Supervision"
+title-block-banner: ../images/header-potential.jpg
+---
+
+In this section you will find the courses I teach at Master's and Ph.D. level, together with material for students, the Master's and Ph.D. theses I have supervised, and the Ph.D. projects I offer at the [National Fusion Laboratory](http://www.fusion.ciemat.es/) (CIEMAT).
+
+- [Teaching](courses.qmd): Master's and Ph.D. courses and teaching resources.
+- [Supervised theses](theses.qmd): Ph.D. and Master's theses.
+- [Ph.D. projects](phd-projects.qmd): research topics for prospective Ph.D. candidates.

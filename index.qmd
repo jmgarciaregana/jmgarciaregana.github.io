@@ -7,7 +7,7 @@ title-block-banner: images/header-fluctuations.jpg
 ![](images/profile.jpg){.profile-photo fig-alt="José Manuel García-Regaña"}
 
 ::: {.home-text}
-I am a plasma physicist at the [National Fusion Laboratory](http://www.fusion.ciemat.es/) at CIEMAT. Currently, I serve as the Principal Investigator for the EUROfusion project TSVV#13 *Stellarator Turbulence*.
+I am a plasma physicist at the [National Fusion Laboratory](http://www.fusion.ciemat.es/) at CIEMAT. I serve as the Principal Investigator for the EUROfusion project TSVV-J, *Stellarator Core Turbulence*, and formerly for its predecessor TSVV#13, *Stellarator Turbulence Simulation*.
 
 My research focuses on the kinetic description of transport in magnetically confined plasmas, with a particular emphasis on its theoretical foundations and numerical simulation. On this website you can explore further details about my career, publications, ongoing projects, and more.
 
