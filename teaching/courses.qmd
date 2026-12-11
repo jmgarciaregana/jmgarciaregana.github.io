@@ -15,4 +15,9 @@ Since 2024 I am a member of the academic committee of the Ph.D. programme *Plasm
 
 ## Teaching resources
 
-Lecture notes, problem sets and other material for the courses above will be made available here.
+[Interactive tools](tools/index.qmd) for the course on kinetic theory of plasma waves: Python notebooks that run in the browser with Google Colab.
+
+- [Cold plasma dispersion relation](tools/cold-plasma.ipynb)
+- [Hot plasma dispersion relation](tools/hot-plasma.ipynb)
+- [Landau damping](tools/landau-damping.ipynb)
+- [What does a gyrating particle see?](tools/flr-particle.ipynb) (finite Larmor radius effects)

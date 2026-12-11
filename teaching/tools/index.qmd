@@ -1,0 +1,16 @@
+---
+title: "Interactive tools"
+subtitle: "Plasma Physics: Kinetic Theory of Plasma Waves"
+title-block-banner: ../../images/header-fluctuations.jpg
+---
+
+Python notebooks written for the course *Plasma Physics: Kinetic Theory of Plasma Waves* (European Master in Nuclear Fusion and Engineering Physics and Ph.D. programme in Plasma Physics and Nuclear Fusion, UC3M). Each page explains the physics and shows example figures. To change the parameters, open the notebook in **Google Colab** with the button at the top of each page (a Google account is enough, nothing to install), run all the cells and use the controls.
+
+Each notebook also has a desktop version, a Python script that opens a window with the same tools. It needs NumPy, SciPy and Matplotlib.
+
+::: {.pub-list}
+- **[Cold plasma dispersion relation](cold-plasma.ipynb).** Electrons and one ion species. Parallel, perpendicular and oblique propagation, polarization of the modes, cut-offs and resonances, and the refractive index at fixed frequency.
+- **[Hot plasma dispersion relation](hot-plasma.ipynb).** Maxwellian electrons and cold ions. Langmuir and ion acoustic waves, Landau and cyclotron damping, electron Bernstein waves and absorption at the cyclotron harmonics.
+- **[Landau damping](landau-damping.ipynb).** The linear Vlasov–Poisson initial-value problem integrated in time, with and without a beam (bump on tail), and the absorption of an imposed wave.
+- **[What does a gyrating particle see?](flr-particle.ipynb)** A particle gyrating in a wave whose phase velocity is comparable to its perpendicular velocity: finite Larmor radius effects, Bessel functions and resonances at the cyclotron harmonics.
+:::

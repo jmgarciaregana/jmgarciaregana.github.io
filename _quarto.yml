@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - "teaching/tools/*.py"
 
 website:
   title: "José Manuel García-Regaña"
@@ -22,6 +24,8 @@ website:
             href: teaching/index.qmd
           - text: Teaching
             href: teaching/courses.qmd
+          - text: Interactive tools
+            href: teaching/tools/index.qmd
           - text: Supervised theses
             href: teaching/theses.qmd
           - text: Ph.D. projects
