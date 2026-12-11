@@ -1,0 +1,38 @@
+/*-- scss:defaults --*/
+$body-bg: #121417;
+$body-color: #d9dde3;
+$link-color: #6cb6ff;
+$navbar-bg: #0a0b0d;
+$navbar-fg: #c9ced6;
+$navbar-hl: #ffffff;
+$footer-bg: #0a0b0d;
+$font-family-sans-serif: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+
+/*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
+
+.navbar { border-bottom: 1px solid #23272e; }
+.navbar-brand .navbar-title { font-weight: 700; letter-spacing: .01em; }
+
+/* Header image banner, as in the old site */
+.quarto-title-banner {
+  min-height: 300px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+.quarto-title-banner::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(10,11,13,.05) 40%, rgba(10,11,13,.85));
+}
+.quarto-title-banner .quarto-title { position: relative; }
+.quarto-title-banner h1.title { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+
+h2 { border-bottom: 1px solid #2a2f37; padding-bottom: .3rem; margin-top: 2rem; }
+.pub-list li, .talk-list li { margin-bottom: .9rem; }
+.me { font-weight: 600; color: #fff; }
+.year-heading { color: #8a94a3; }
+figure figcaption { color: #9aa3b0; }

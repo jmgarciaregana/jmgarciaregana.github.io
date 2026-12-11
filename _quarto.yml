@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "José Manuel García-Regaña"
+  site-url: "https://jmgarciaregana.github.io"
+  description: "Plasma physicist at the National Fusion Laboratory (CIEMAT)"
+  navbar:
+    right:
+      - text: Home
+        href: index.qmd
+      - text: Research
+        menu:
+          - text: Overview
+            href: research/index.qmd
+          - text: Publications
+            href: research/publications.qmd
+          - text: Conferences and workshops
+            href: research/conferences.qmd
+      - text: Students
+        menu:
+          - text: Overview
+            href: students/index.qmd
+          - text: Ph.D. project (open)
+            href: students/phd-project.qmd
+          - text: Master and Ph.D. theses
+            href: students/theses.qmd
+      - icon: envelope
+        href: mailto:jose.regana@ciemat.es
+        aria-label: E-mail
+  page-footer:
+    left: "© 2026 José Manuel García-Regaña · Laboratorio Nacional de Fusión, CIEMAT"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme: [darkly, styles.scss]
+    toc: false
+    page-layout: article
+    title-block-banner: true

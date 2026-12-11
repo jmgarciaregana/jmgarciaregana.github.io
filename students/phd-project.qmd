@@ -1,0 +1,12 @@
+---
+title: "Ph.D. project (open)"
+title-block-banner: ../images/header-fluctuations.jpg
+---
+
+## Theory and simulation of turbulence in optimized stellarators
+
+The success of magnetic confinement fusion as a future energy source relies, among other factors, on achieving tolerable levels of energy losses out of the confined plasma. In present-day experiments, like the optimized stellarator [Wendelstein 7-X](https://www.youtube.com/watch?v=51Hji5NfkdA) ([Max Planck Institute for Plasma Physics](https://www.ipp.mpg.de/en), Germany), these losses are attributed, to a large extent, to the turbulent processes associated with fluctuations of the plasma electromagnetic fields with characteristic spatial scales of the order of the Larmor radius of the plasma species. The quantitative evaluation of the transport driven by this type of turbulence is in most situations carried out by numerical simulations performed on massively parallel computing platforms.
+
+The aim of this Ph.D. thesis project is to investigate turbulence in stellarator plasmas by means of the modern, advanced numerical code **stella**. Apart from its application to current experiments, the use of this tool for the optimization and design of new stellarator configurations with reduced turbulence is also envisaged. Interest of the candidate in theory and numerical simulations is highly recommended. For more information, just [contact me](mailto:jose.regana@ciemat.es).
+
+Further reading: [The bizarre reactor that might save nuclear fusion](https://www.science.org/content/article/bizarre-reactor-might-save-nuclear-fusion) (*Science*).

@@ -1,0 +1,9 @@
+---
+title: "Students"
+title-block-banner: ../images/header-potential.jpg
+---
+
+In this section you will find education resources, a description of the Master and Ph.D. thesis projects I have supervised, open Ph.D. opportunities, etc.
+
+- [Ph.D. project (open)](phd-project.qmd)
+- [Master and Ph.D. theses](theses.qmd)

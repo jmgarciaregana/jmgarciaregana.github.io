@@ -1,0 +1,22 @@
+---
+title: "Publications"
+title-block-banner: ../images/header-potential.jpg
+---
+
+<!-- PROVISIONAL: list taken from the old WordPress site. To be replaced by the list in the English CV. -->
+
+::: {.pub-list}
+- A. González-Jerez, **J. M. García-Regaña**, I. Calvo, D. Carralero, T. Estrada, E. Sánchez, M. Barnes and the W7-X Team. *Electrostatic microturbulence in W7-X: comparison of local gyrokinetic simulations with Doppler reflectometry measurements.* Preprint: [arXiv:2312.10221](https://arxiv.org/abs/2312.10221).
+- R. Kleiber, M. Borchardt, R. Hatzky, A. Könies, H. Leyh, A. Mishchenko, J. Riemann, C. Slaby, **J. M. García-Regaña**, E. Sánchez and M. Cole. *EUTERPE: A global gyrokinetic code for stellarator geometry.* Comput. Phys. Commun. (2023).
+- L. Podavini, A. Zocco, **J. M. García-Regaña**, M. Barnes, F. I. Parra, A. Mishchenko and P. Helander. *Electrostatic microinstabilities and turbulence in Wendelstein 7-X close to the stability threshold.* Preprint: [arXiv:2311.04342](https://arxiv.org/abs/2311.04342).
+- **J. M. García-Regaña**, I. Calvo, F. I. Parra and H. Thienpondt. *Reduction (or enhancement) of stellarator turbulence by impurities.* Preprint: [arXiv:2305.16805](https://arxiv.org/abs/2305.16805).
+- J. A. Alcusón, Th. Wegner, A. Dinklage, A. Langenberg, J.-P. Bähner, B. Buttenschön, E. M. Edlund, G. Fuchert, **J. M. García-Regaña**, O. Grulke, Z. Huang, M. Porkolab, A. V. Stechow, P. Xanthopoulos and A. Zocco. *Quantitative comparison of impurity transport in turbulence reduced and enhanced scenarios at Wendelstein 7-X.* Nucl. Fusion **63**, 094002 (2023).
+- H. Thienpondt, **J. M. García-Regaña**, I. Calvo, J. A. Alonso, J. L. Velasco, A. González-Jerez, M. Barnes, K. Brunner, O. Ford, G. Fuchert, J. Knauer, E. Pasch and L. Vanó. *Prevention of core particle depletion in stellarators by turbulence.* Phys. Rev. Research **5**, L022053 (2023).
+- A. González-Jerez, P. Xanthopoulos, **J. M. García-Regaña**, I. Calvo, J. Alcusón, A. Bañón-Navarro, M. Barnes, F. I. Parra and J. Geiger. *Electrostatic gyrokinetic simulations in Wendelstein 7-X geometry: benchmark between the codes stella and GENE.* J. Plasma Phys. **88**, 905880310 (2022). [doi:10.1017/S0022377822000393](https://doi.org/10.1017/S0022377822000393)
+- A. Zocco, L. Podavini, **J. M. García-Regaña**, M. Barnes, F. I. Parra, A. Mishchenko and P. Helander. *Gyrokinetic electrostatic turbulence close to marginality in the Wendelstein 7-X stellarator.* Phys. Rev. E **106**, L013202 (2022). [doi:10.1103/PhysRevE.106.L013202](https://doi.org/10.1103/PhysRevE.106.L013202)
+- T. Sunn Pedersen, …, **J. M. García-Regaña** et al. *Experimental confirmation of efficient island divertor operation and successful neoclassical transport optimization in Wendelstein 7-X.* Nucl. Fusion **62**, 042022 (2022). [doi:10.1088/1741-4326/ac2cf5](https://doi.org/10.1088/1741-4326/ac2cf5)
+- C. Hidalgo, …, **J. M. García-Regaña** et al. *Overview of the TJ-II stellarator research programme towards model validation in fusion plasmas.* Nucl. Fusion **62**, 042025 (2022). [doi:10.1088/1741-4326/ac2ca1](https://doi.org/10.1088/1741-4326/ac2ca1)
+- D. Carralero, …, **J. M. García-Regaña** et al. *On the role of density fluctuations in the core turbulent transport of Wendelstein 7-X.* Plasma Phys. Control. Fusion **64**, 044006 (2022). [doi:10.1088/1361-6587/ac4d14](https://doi.org/10.1088/1361-6587/ac4d14)
+- F. Castejón, S. Eguilior, I. Calvo, D. López-Bruna and **J. M. García-Regaña**. *Estimation of pump-out and positive radial electric field created by ECRH in magnetic confinement devices.* Phys. Plasmas **15**, 012504 (2008). [doi:10.1063/1.2831063](https://doi.org/10.1063/1.2831063)
+- J. Sánchez, …, **J. M. García-Regaña** et al. *Overview of TJ-II experiments.* Nucl. Fusion **47**, S677 (2007). [doi:10.1088/0029-5515/47/10/S16](https://doi.org/10.1088/0029-5515/47/10/S16)
+:::

@@ -1,0 +1,9 @@
+---
+title: "Research"
+title-block-banner: ../images/header-potential.jpg
+---
+
+My research focuses on the kinetic description of transport in magnetically confined plasmas, with emphasis on its theoretical foundations and numerical simulation, in particular turbulence and impurity transport in stellarators.
+
+- [Publications](publications.qmd)
+- [Conferences and workshops](conferences.qmd)
