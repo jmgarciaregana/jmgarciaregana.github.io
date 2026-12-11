@@ -17,7 +17,3 @@ Below you can find the teaching resources discussed in class.
 - [Hot plasma dispersion relation](tools/hot-plasma.ipynb)
 - [Landau damping](tools/landau-damping.ipynb)
 - [What does a gyrating particle see?](tools/flr-particle.ipynb) (finite Larmor radius effects)
-
-## Ph.D. programme
-
-Since 2024 I am a member of the academic committee of the Ph.D. programme *Plasma Physics and Nuclear Fusion* at Universidad Carlos III de Madrid (UC3M).
