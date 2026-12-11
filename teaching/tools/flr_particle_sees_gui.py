@@ -41,6 +41,10 @@ Things to try:
   * omega = 1.3 Omega: red dots drift, no line of the comb at zero.
   * k rho ~ 2.4, 5.5 (zeros of J_0), 3.8 (zero of J_1): the corresponding
     harmonic disappears from the comb.
+  * omega << Omega (gyrokinetics), e.g. k rho = 2, omega = 0.05 Omega: the
+    average over one gyro-period (red) follows J_0(k rho) cos(omega t)
+    (green, dashed). The m != 0 terms oscillate at ~ m Omega and average
+    out; only m = 0 survives.
 
 Usage:
     python3 flr_particle_sees_gui.py           # interactive window
@@ -60,6 +64,7 @@ Y_HALF = 2.0
 T_WINDOW = 6 * 2 * np.pi   # time shown in panel (b): six gyro-periods
 DT = 0.05             # time step per animation frame (1/Omega)
 M_MAX = 8             # harmonics shown in the comb: |m| <= M_MAX
+GK_OMEGA = 0.2        # omega/Omega below which the gyrokinetic limit is shown
 DEFAULTS = dict(krho=2.0, omega=1.0)
 
 
@@ -107,6 +112,7 @@ class FLRFigure:
         self.l_mean, = ax.plot([], [], color="tab:red", lw=2.2,
                                label=r"time average $\langle E\rangle_t$")
         self.l_jm = ax.axhline(np.nan, color="tab:red", lw=1, ls=":")
+        self.l_gk, = ax.plot([], [], color="tab:green", lw=1.8, ls="--")
         self.txt_mean = ax.set_title("", fontsize=10, color="tab:red", loc="left")
         ax.set_xlim(0, T_WINDOW / (2 * np.pi))
         ax.set_ylim(-1.15, 1.15)
@@ -133,14 +139,22 @@ class FLRFigure:
         m = np.arange(-M_MAX, M_MAX + 1)
         f = omega - m
         a = np.abs(jv(m, krho))
-        res = np.abs(f) < 0.05
-        ax.vlines(f[~res], 0, a[~res], color="tab:blue", lw=2)
-        ax.vlines(f[res], 0, a[res], color="tab:red", lw=3)
+        if omega < GK_OMEGA:
+            # gyrokinetic limit: the m != 0 lines average out over a gyro-period
+            ax.vlines(f[m != 0], 0, a[m != 0], color="0.75", lw=2)
+            ax.vlines(f[m == 0], 0, a[m == 0], color="tab:green", lw=3)
+            ax.text(0.15, 1.05, r"$\omega\ll\Omega_s$: only $m=0$ survives" "\n"
+                    r"the gyro-average, $J_0(k_\perp\rho_s)=%.2f$" % jv(0, krho),
+                    color="tab:green", fontsize=8, va="top")
+        else:
+            res = np.abs(f) < 0.05
+            ax.vlines(f[~res], 0, a[~res], color="tab:blue", lw=2)
+            ax.vlines(f[res], 0, a[res], color="tab:red", lw=3)
+            ax.axvline(0, color="tab:red", ls="--", lw=1)
+            ax.text(0.1, 1.05, "static field\n(resonance)", color="tab:red", fontsize=8, va="top")
         for fi, ai, mi in zip(f, a, m):
             if ai > 0.04 and abs(fi) < 6.5:
                 ax.text(fi, ai + 0.03, r"$%d$" % mi, ha="center", fontsize=8)
-        ax.axvline(0, color="tab:red", ls="--", lw=1)
-        ax.text(0.1, 1.05, "static field\n(resonance)", color="tab:red", fontsize=8, va="top")
         ax.set_xlim(-6.5, 6.5)
         ax.set_ylim(0, 1.15)
         ax.set_xlabel(r"frequency seen by the particle, $(\omega-m\Omega_s)/\Omega_s$")
@@ -188,8 +202,18 @@ class FLRFigure:
         mean = np.where(ts > 0, cum / np.maximum(ts, 1e-12), E[0])
         sel = ts > 0.5
         self.l_mean.set_data(P[sel], mean[sel])
+        self.l_gk.set_data([], [])
         m = int(round(w))
-        if abs(w - m) < 0.02:
+        if w < GK_OMEGA:
+            # gyrokinetic limit: average over the last gyro-period vs J_0 cos(omega t)
+            T = 2 * np.pi
+            sel = ts >= T
+            gyro = (cum[sel] - np.interp(ts[sel] - T, ts, cum)) / T
+            self.l_mean.set_data(P[sel], gyro)
+            self.l_gk.set_data(P[sel], jv(0, k) * np.cos(w * (ts[sel] - T / 2)))
+            self.l_jm.set_ydata([np.nan, np.nan])
+            self.txt_mean.set_text(r"$\langle E\rangle_{gyro}\approx J_0\cos\omega t$")
+        elif abs(w - m) < 0.02:
             jm = jv(m, k)
             self.l_jm.set_ydata([jm, jm])
             self.txt_mean.set_text(r"$\omega=%d\,\Omega_s$: $\langle E\rangle_t\to J_{%d}(k_\perp\rho_s)=%.2f$"
@@ -255,7 +279,8 @@ def run_gui():
                       ("Resonance m = 2: k⊥ρ = 2, ω = 2Ω", 2.0, 2.0),
                       ("No resonance: k⊥ρ = 2, ω = 1.3Ω", 2.0, 1.3),
                       ("Frozen wave: k⊥ρ = 2, ω = 0", 2.0, 0.0),
-                      ("J₁ = 0: k⊥ρ = 3.83, ω = Ω", 3.8317, 1.0)]:
+                      ("J₁ = 0: k⊥ρ = 3.83, ω = Ω", 3.8317, 1.0),
+                      ("Gyrokinetics: k⊥ρ = 2, ω = 0.05Ω", 2.0, 0.05)]:
         ttk.Button(ctrl, text=txt, command=lambda k=k, w=w: preset(k, w)).pack(fill=tk.X, pady=1)
 
     frozen = tk.BooleanVar(value=True)
@@ -309,7 +334,9 @@ def run_gui():
         "Red dots (same orbit point) line up for any ω = mΩ, even in the "
         "cold limit, where the average still vanishes.\n\n"
         "(c) Comb: amplitude J_m(k⊥ρ) of each frequency ω − mΩ seen by the "
-        "particle. Cold limit: only m = 0.")).pack(anchor="w")
+        "particle. Cold limit: only m = 0.\n\n"
+        "ω ≪ Ω (gyrokinetics): (b) shows the average over one gyro-period, "
+        "≈ J₀(k⊥ρ) cos ωt; only m = 0 survives.")).pack(anchor="w")
 
     root.protocol("WM_DELETE_WINDOW", root.quit)
     apply()
