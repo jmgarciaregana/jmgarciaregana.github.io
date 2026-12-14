@@ -331,7 +331,7 @@ def plot_hot(ax, p, theta, title, show_ref=True, show_cold=True, cax=None, roots
     ax.set_ylim(p.wmin, p.wmax)
     ax.set_xlabel(r"$kc/\Omega_e$", fontsize=13)
     ax.set_ylabel(r"$\omega/\Omega_e$", fontsize=13)
-    ax.set_title(title + r"   ($T_e=%g$ keV, $|m|\le%d$)" % (p.Te, N), fontsize=11)
+    ax.set_title(title + r"   ($T_e=%g$ keV, $|m|\leq%d$)" % (p.Te, N), fontsize=11)
     ax.grid(True, which="major", lw=0.3, alpha=0.5)
     # top axis in units of the electron Larmor radius
     sec = ax.secondary_xaxis("top", functions=(lambda k: k * th["vte"],
