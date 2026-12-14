@@ -18,10 +18,14 @@ Each term can be switched off independently.
 Two solutions are computed side by side:
   * The PDE, in conservative finite-volume form (upwind drag, Crank-Nicolson in
     time, zero flux at |v| = V_MAX): the curve f(v, t).
-  * Monte Carlo test particles (histogram), each updated at every step with
-        v -> v - nu v dt + sqrt(2 D dt) R,      <R> = 0, <R^2> = 1,
-    the rule applied by Monte Carlo codes in the "collision performed on an
-    integration time step" slides. Both pictures must agree.
+  * Monte Carlo test particles (N_P = 20000, histogram). The rule applied by
+    Monte Carlo codes at each time step (slides "collision performed on an
+    integration time step") is
+        v -> v - nu v dt + sqrt(2 D dt) R,      R ~ N(0, 1) (Gaussian),
+    and iterating it over a time interval Dt gives exactly (Ornstein-Uhlenbeck)
+        v -> v exp(-nu Dt) + sqrt(D/nu (1 - exp(-2 nu Dt))) R,
+    which is used here with Dt = DT_OUT, one step per frame. Both pictures must
+    agree.
 
 What is shown:
   (a) f(v, t), the initial f, the Monte Carlo histogram and, when both terms
@@ -46,7 +50,6 @@ import sys
 
 import numpy as np
 import matplotlib
-from scipy.linalg import solve_banded
 
 matplotlib.rcParams.update({"mathtext.fontset": "cm", "font.family": "serif"})
 
@@ -90,6 +93,7 @@ def initial_f(kind, v0):
         f = gauss(V, 0, np.sqrt(2.0))
     else:
         f = gauss(V, v0, 0.2)
+    f[f < 1e-30] = 0.0
     return f / (f.sum() * DV)
 
 
@@ -114,38 +118,42 @@ def operator_bands(nu, D):
 def solve(kind, v0, nu, D, t_max, seed=1):
     f = initial_f(kind, v0)
     lower, diag, upper = operator_bands(nu, D)
-    th = 0.5
-    ab = np.zeros((3, N_V))                      # (I - th dt L)
-    ab[0, 1:] = -th * DT * upper[:-1]
-    ab[1, :] = 1.0 - th * DT * diag
-    ab[2, :-1] = -th * DT * lower[1:]
-
-    def explicit(g):                              # (I + (1-th) dt L) g
-        Lg = diag * g
-        Lg[:-1] += upper[:-1] * g[1:]
-        Lg[1:] += lower[1:] * g[:-1]
-        return g + (1 - th) * DT * Lg
+    # L does not change in time, so the Crank-Nicolson step
+    #     f^{n+1} = (I - dt L/2)^{-1} (I + dt L/2) f^n
+    # is a fixed matrix M; the propagator over one frame, P = M^per, is built once
+    # and each frame is then a single matrix-vector product.
+    L = np.diag(diag) + np.diag(upper[:-1], 1) + np.diag(lower[1:], -1)
+    I = np.eye(N_V)
+    M = np.linalg.solve(I - 0.5 * DT * L, I + 0.5 * DT * L)
+    M[np.abs(M) < 1e-30] = 0.0                   # avoid denormals (very slow on Intel CPUs)
+    per = int(round(DT_OUT / DT))
+    P = np.linalg.matrix_power(M, per)
+    P[np.abs(P) < 1e-30] = 0.0
 
     rng = np.random.default_rng(seed)
     cdf = np.concatenate([[0.0], np.cumsum(f) * DV])
     cdf /= cdf[-1]
     grid = np.concatenate([[V[0] - DV / 2], V + DV / 2])
     p = np.interp(rng.random(N_P), cdf, grid)
-    sig = np.sqrt(2 * D * DT)
+    # Monte Carlo: the update v -> v - nu v dt + sqrt(2 D dt) R, iterated over a frame
+    # interval DT_OUT, sums up exactly to (Ornstein-Uhlenbeck process)
+    #     v -> v exp(-nu DT_OUT) + sqrt(D/nu (1 - exp(-2 nu DT_OUT))) R,
+    # so one step per frame gives the same statistics, much faster.
+    decay = np.exp(-nu * DT_OUT)
+    sig = np.sqrt(D / nu * (1 - decay ** 2)) if nu > 0 else np.sqrt(2 * D * DT_OUT)
 
     n_out = int(round(t_max / DT_OUT))
-    per = int(round(DT_OUT / DT))
-    t = np.arange(n_out + 1) * DT_OUT
+    t =np.arange(n_out + 1) * DT_OUT
     F = np.empty((n_out + 1, N_V))
     H = np.empty((n_out + 1, N_BINS))
     F[0] = f
     H[0] = np.histogram(p, EDGES, density=True)[0]
     for n in range(1, n_out + 1):
-        for _ in range(per):
-            f = solve_banded((1, 1), ab, explicit(f))
-            p = p - nu * p * DT + sig * rng.standard_normal(N_P)
-            p = np.where(p > V_MAX, 2 * V_MAX - p, p)
-            p = np.where(p < -V_MAX, -2 * V_MAX - p, p)
+        f = P @ f
+        f[np.abs(f) < 1e-30] = 0.0
+        p = p * decay + sig * rng.standard_normal(N_P)
+        p = np.where(p > V_MAX, 2 * V_MAX - p, p)
+        p = np.where(p < -V_MAX, -2 * V_MAX - p, p)
         F[n] = f
         H[n] = np.histogram(p, EDGES, density=True)[0]
     return t, F, H
@@ -198,8 +206,8 @@ class FPFigure:
                     r"   $\frac{\langle\Delta v\rangle}{\Delta t}=-\nu v$,"
                     r"  $\frac{\langle(\Delta v)^2\rangle}{2\Delta t}=D$"
                     + "      [ν = %.2f, D = %.2f]" % (self.nu, self.D), fontsize=11)
-        self.bars = a.bar(CENTRES, self.H[0], width=EDGES[1] - EDGES[0], color=C_MC,
-                          alpha=0.7, label="Monte Carlo particles")
+        self.bars = a.stairs(self.H[0], EDGES, fill=True, color=C_MC, alpha=0.7,
+                             label="Monte Carlo particles")
         a.plot(V, self.F[0], "k--", lw=1, label="initial $f$")
         if self.nu > 0 and self.D > 0:
             s2 = self.D / self.nu
@@ -238,14 +246,19 @@ class FPFigure:
         self.line_v, = c.plot([], [], color=C_DIFF, lw=2.2, label=r"$\langle(v-\langle v\rangle)^2\rangle$")
         c.legend(loc="best", fontsize=9, frameon=False)
 
+    def dynamic_artists(self):
+        if not hasattr(self, "line_v"):          # axes not built yet
+            return []
+        return [self.bars, self.line_f, self.arrow_m, self.txt, self.line_jd, self.line_jf,
+                self.line_j, self.line_m, self.line_v]
+
     def _fluxes(self, k):
         f = self.F[k]
         return -self.nu * V * f, -self.D * np.gradient(f, DV)
 
     def show_frame(self, k):
         self.line_f.set_ydata(self.F[k])
-        for r, h in zip(self.bars, self.H[k]):
-            r.set_height(h)
+        self.bars.set_data(self.H[k])
         self.arrow_m.set_xdata([self.m[k], self.m[k]])
         self.txt.set_text("t = %.2f     ⟨v⟩ = %.2f     variance = %.2f"
                           % (self.t[k], self.m[k], self.var[k]))
@@ -282,7 +295,7 @@ def run_gui():
     ctrl.pack(side=tk.RIGHT, fill=tk.Y)
 
     vars_ = {}
-    state = {"i": 0, "playing": False}
+    state = {"i": 0, "playing": False, "bg": None}
 
     def add_scale(key, label, lo, hi, fmt):
         ttk.Label(ctrl, text=label).pack(anchor="w", pady=(6, 0))
@@ -297,14 +310,21 @@ def run_gui():
         return v
 
     def recompute():
-        root.config(cursor="watch"); root.update()
+        if state["playing"]:                     # stop the animation while recomputing
+            state["playing"] = False
+            play_btn.config(text="▶  Play")
+        state["bg"] = None
+        root.config(cursor="watch"); root.update_idletasks()
         ff.compute(INITIAL[ini_var.get()], vars_["v0"][0].get(), vars_["nu"][0].get(),
                    vars_["D"][0].get(), drag_var.get(), diff_var.get(), vars_["t_max"][0].get())
         tscale.config(to=len(ff.t) - 1)
         state["i"] = min(state["i"], len(ff.t) - 1)
         tvar.set(state["i"])
+        for a in ff.dynamic_artists():
+            a.set_animated(True)
         ff.show_frame(state["i"])
-        canvas.draw_idle()
+        state["bg"] = None
+        canvas.draw()
         root.config(cursor="")
 
     bold = ("TkDefaultFont", 11, "bold")
@@ -321,9 +341,9 @@ def run_gui():
     ttk.Separator(ctrl).pack(fill=tk.X, pady=8)
     ttk.Label(ctrl, text="Initial distribution", font=bold).pack(anchor="w")
     ini_var = tk.StringVar(value=list(INITIAL)[0])
-    cb = ttk.Combobox(ctrl, textvariable=ini_var, values=list(INITIAL), state="readonly", width=32)
-    cb.pack(fill=tk.X)
-    cb.bind("<<ComboboxSelected>>", lambda _e: (state.update(i=0), recompute()))
+    for label in INITIAL:
+        ttk.Radiobutton(ctrl, text=label, variable=ini_var, value=label,
+                        command=lambda: (state.update(i=0), recompute())).pack(anchor="w")
     add_scale("v0", "v₀ / v_th", -4.0, 4.0, "%.2f")
     add_scale("t_max", "Final time  ν₀ t_max", 1.0, 15.0, "%.1f")
 
@@ -331,10 +351,27 @@ def run_gui():
     ttk.Label(ctrl, text="Time", font=bold).pack(anchor="w")
     tvar = tk.IntVar(value=0)
 
+    def on_draw(_event):                  # after every full redraw: keep the static background
+        state["bg"] = canvas.copy_from_bbox(fig.bbox)
+        for a in ff.dynamic_artists():
+            fig.draw_artist(a)
+
+    canvas.mpl_connect("draw_event", on_draw)
+
+    def show(k):
+        ff.show_frame(k)
+        if state.get("bg") is None:
+            canvas.draw_idle()
+            return
+        canvas.restore_region(state["bg"])
+        for a in ff.dynamic_artists():
+            fig.draw_artist(a)
+        for ax in (ff.ax_f, ff.ax_j, ff.ax_m):   # copy only the three plots to the screen
+            canvas.blit(ax.bbox)
+
     def on_time(_x=None):
         state["i"] = int(round(tvar.get()))
-        ff.show_frame(state["i"])
-        canvas.draw_idle()
+        show(state["i"])
 
     tscale = ttk.Scale(ctrl, from_=0, to=1, variable=tvar, orient=tk.HORIZONTAL,
                        length=230, command=on_time)
@@ -347,11 +384,11 @@ def run_gui():
             state["playing"] = False
             play_btn.config(text="▶  Play")
             return
-        state["i"] += 1
+        # about 40 displayed frames per run, whatever t_max is
+        state["i"] = min(state["i"] + max(1, len(ff.t) // 40), len(ff.t) - 1)
         tvar.set(state["i"])
-        ff.show_frame(state["i"])
-        canvas.draw_idle()
-        root.after(30, tick)
+        show(state["i"])
+        root.after(20, tick)
 
     def toggle_play():
         if state["playing"]:
