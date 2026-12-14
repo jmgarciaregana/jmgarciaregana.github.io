@@ -1,10 +1,10 @@
 ---
 title: "Interactive tools"
-subtitle: "Plasma Physics: Kinetic Theory of Plasma Waves"
+subtitle: "Plasma Physics: Kinetic Theory of Plasma Waves and Collisions"
 title-block-banner: ../../images/header-fluctuations.jpg
 ---
 
-Python notebooks written for the course *Plasma Physics: Kinetic Theory of Plasma Waves* (European Master in Nuclear Fusion and Engineering Physics and Ph.D. programme in Plasma Physics and Nuclear Fusion, UC3M). Each page explains the physics and shows example figures. To change the parameters, open the notebook in **Google Colab** with the button at the top of each page (a Google account is enough, nothing to install), run all the cells and use the controls.
+Python notebooks written for the course *Plasma Physics: Kinetic Theory of Plasma Waves and Collisions* (European Master in Nuclear Fusion and Engineering Physics and Ph.D. programme in Plasma Physics and Nuclear Fusion, UC3M). Each page explains the physics and shows example figures. To change the parameters, open the notebook in **Google Colab** with the button at the top of each page (a Google account is enough, nothing to install), run all the cells and use the controls.
 
 Each notebook also has a desktop version, a Python script that opens a window with the same tools. It needs NumPy, SciPy and Matplotlib.
 
