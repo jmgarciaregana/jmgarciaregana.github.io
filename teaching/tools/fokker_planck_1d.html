@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fokker-Planck in 1D</title>
+<meta name="claude:search" content="Interactive simulator of the one-dimensional Fokker-Planck collision operator. The user switches the drag and the diffusion terms on and off, sets their strength and the initial distribution, and watches f(v,t) evolve, solved both as a partial differential equation and with Monte Carlo test particles. A teaching tool for plasma kinetic theory, similar to a Brownian motion or Ornstein-Uhlenbeck process demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#ffffff,#0b3243);--line:light-dark(#9cc3d1,#2b5869);--acc:#ff2e7e;--drag:light-dark(#0b6e99,#5cc8f2);--dif:light-dark(#b8860b,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:700 clamp(30px,4.5vw,48px)/1.05 "Space Grotesk",sans-serif;margin:22px 0 6px}
+h2{font:500 22px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}
+.eq{font:18px/1.6 "Times New Roman",serif;margin:4px 0 14px}
+.eq .d{color:var(--drag);font-weight:600}.eq .f{color:var(--dif);font-weight:600}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px}
+canvas{display:block;width:100%}
+#cf{height:min(52vh,430px)}#cm{height:150px;margin-top:8px}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-weight:600;margin-bottom:6px}
+label{display:flex;align-items:center;gap:8px;min-height:36px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+select{font:16px Inter,sans-serif;width:100%;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.val{font-variant-numeric:tabular-nums;font-size:14px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stats div{background:var(--bg);border-radius:8px;padding:6px 10px}
+.stats b{display:block;font:700 22px/1.2 "Space Grotesk",sans-serif}
+.stats span{font-size:13px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:26px auto}
+.notes p{margin:0}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:6px 4px 0}
+.key i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px}
+footer{font-size:13px;opacity:.75;padding-bottom:24px}
+</style>
+</head>
+<body>
+<header>
+<h1>The Fokker–Planck operator in 1D</h1>
+<p class="eq">∂f/∂t = <span class="d">− ∂/∂v ( ⟨Δv⟩/Δt · f )</span> + <span class="f">∂²/∂v² ( ⟨(Δv)²⟩/(2Δt) · f )</span>,
+ &nbsp; with &nbsp;<span class="d">⟨Δv⟩/Δt = −ν v</span> &nbsp;(drag) &nbsp;and&nbsp; <span class="f">⟨(Δv)²⟩/(2Δt) = D</span> &nbsp;(diffusion)</p>
+</header>
+<main>
+<div class="app">
+ <section class="plot">
+  <canvas id="cf" aria-label="Distribution function f(v,t)"></canvas>
+  <div class="key">
+   <span><i style="background:var(--acc)"></i>f(v,t), Fokker–Planck equation</span>
+   <span><i style="background:var(--line);height:10px;opacity:.7"></i>Monte Carlo particles</span>
+   <span><i style="border-top:2px dashed var(--ink);height:0"></i>initial f</span>
+   <span><i style="border-top:2px dotted var(--drag);height:0"></i>equilibrium (Maxwellian)</span>
+  </div>
+  <canvas id="cm" aria-label="Mean velocity and variance versus time"></canvas>
+  <div class="stats">
+   <div><span>time ν t</span><b id="st">0.00</b></div>
+   <div><span>mean ⟨v⟩</span><b id="sm">0</b></div>
+   <div><span>variance</span><b id="sv">0</b></div>
+  </div>
+ </section>
+ <aside class="panel">
+  <fieldset>
+   <legend>Terms</legend>
+   <label><input type="checkbox" id="onD" checked> <span style="color:var(--drag);font-weight:600">Drag force</span></label>
+   <div class="row"><input type="range" id="nu" min="0.1" max="3" step="0.05" value="1" aria-label="Drag coefficient nu"><span class="val" id="nuv"></span></div>
+   <label><input type="checkbox" id="onF" checked> <span style="color:var(--dif);font-weight:600">Diffusive spreading</span></label>
+   <div class="row"><input type="range" id="dd" min="0.05" max="2" step="0.05" value="0.5" aria-label="Diffusion coefficient D"><span class="val" id="ddv"></span></div>
+  </fieldset>
+  <fieldset>
+   <legend>Initial distribution</legend>
+   <select id="ini">
+    <option value="beam">Narrow beam at v₀</option>
+    <option value="two">Two counter-streaming beams</option>
+    <option value="tail">Maxwellian + fast tail</option>
+    <option value="flat">Flat top</option>
+   </select>
+   <div class="row" style="margin-top:8px"><input type="range" id="v0" min="-4" max="4" step="0.1" value="2.5" aria-label="Beam velocity v0"><span class="val" id="v0v"></span></div>
+  </fieldset>
+  <fieldset>
+   <legend>Run</legend>
+   <div class="row"><input type="range" id="sp" min="1" max="20" step="1" value="6" aria-label="Speed"><span class="val" id="spv"></span></div>
+   <div class="btns" style="margin-top:8px">
+    <button class="main" id="play">Pause</button>
+    <button id="reset">Reset</button>
+    <button id="step">Step</button>
+   </div>
+  </fieldset>
+  <p class="val" style="margin:0">Velocity in units of v<sub>th</sub>. With ν = 1, D = 0.5 the equilibrium is f ∝ exp(−v²/v<sub>th</sub>²).</p>
+ </aside>
+</div>
+
+<div class="notes">
+ <div><h2>Drag only</h2><p>Every particle loses velocity at the rate ν v: the whole distribution slides towards v = 0 and gets narrower, ⟨v⟩ = v₀ e<sup>−νt</sup>. Without diffusion it ends as a spike at v = 0.</p></div>
+ <div><h2>Diffusion only</h2><p>Random kicks of zero mean: the centre does not move, but the distribution spreads, with variance growing as σ² = σ₀² + 2Dt, like Brownian motion in velocity space.</p></div>
+ <div><h2>Both: a Maxwellian</h2><p>Drag and diffusion balance when the flux in velocity space vanishes, −ν v f − D ∂f/∂v = 0, i.e. f ∝ exp(−ν v²/2D). The ratio D/ν fixes the temperature: this is the fluctuation–dissipation relation, D = ν T/m.</p></div>
+ <div><h2>Particle picture</h2><p>The histogram follows N test particles, each updated as Δv = −ν v Δt + √(2DΔt)·R with ⟨R⟩ = 0, ⟨R²⟩ = 1: the same rule Monte Carlo codes apply to each particle at every time step.</p></div>
+</div>
+</main>
+<footer>Grid solution: conservative finite volumes, upwind drag, zero-flux boundaries at |v| = 6 v<sub>th</sub>. Plasma Physics (18796), Fusion EP.</footer>
+
+<script>
+{
+const N=241,VMAX=6,dv=2*VMAX/(N-1),NP=6000;
+const v=Array.from({length:N},(_,i)=>-VMAX+i*dv);
+const $=id=>document.getElementById(id);
+let f=new Float64Array(N),f0=new Float64Array(N),P=new Float64Array(NP),t=0,run=true,hist=[];
+const par={nu:1,D:0.5,onD:true,onF:true,v0:2.5,sp:6,ini:'beam'};
+const gauss=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+function randn(){let u=0,w=0;while(!u)u=Math.random();while(!w)w=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*w)}
+function shape(x){
+ const a=par.v0;
+ switch(par.ini){
+  case 'two':return gauss(x,a,0.25)+gauss(x,-a,0.25);
+  case 'tail':return gauss(x,0,Math.SQRT1_2)+0.12*gauss(x,Math.abs(a)+0.5,0.3);
+  case 'flat':return Math.abs(x-a/2)<1.5?1:0;
+  default:return gauss(x,a,0.2);
+ }
+}
+function norm(g){let s=0;for(const x of g)s+=x*dv;for(let i=0;i<g.length;i++)g[i]/=s}
+function sample(){
+ // rejection sampling from the initial shape
+ let mx=0;for(let i=0;i<N;i++)mx=Math.max(mx,f0[i]);
+ for(let k=0;k<NP;k++){let x,y;do{x=-VMAX+Math.random()*2*VMAX;y=Math.random()*mx}while(y>shape(x)/shapeMax);P[k]=x}
+}
+let shapeMax=1;
+function reset(){
+ for(let i=0;i<N;i++)f0[i]=shape(v[i]);
+ shapeMax=0;for(let i=0;i<N;i++)shapeMax=Math.max(shapeMax,f0[i]);
+ norm(f0);f.set(f0);t=0;hist=[];sample();record();draw();
+}
+function stepPDE(dt){
+ const nu=par.onD?par.nu:0,D=par.onF?par.D:0;
+ const J=new Float64Array(N+1);
+ for(let k=1;k<N;k++){
+  const vf=-VMAX+(k-0.5)*dv,A=-nu*vf;
+  const adv=A>0?A*f[k-1]:A*f[k];
+  J[k]=adv-D*(f[k]-f[k-1])/dv;
+ }
+ for(let i=0;i<N;i++)f[i]-=dt*(J[i+1]-J[i])/dv;
+}
+function stepMC(dt){
+ const nu=par.onD?par.nu:0,D=par.onF?par.D:0,s=Math.sqrt(2*D*dt);
+ for(let k=0;k<NP;k++){let x=P[k]-nu*P[k]*dt+s*randn();if(x>VMAX)x=2*VMAX-x;if(x<-VMAX)x=-2*VMAX-x;P[k]=x}
+}
+function moments(){let m=0,q=0;for(let i=0;i<N;i++){m+=v[i]*f[i]*dv;q+=v[i]*v[i]*f[i]*dv}return[m,q-m*m]}
+function record(){const[m,s]=moments();hist.push([t,m,s]);if(hist.length>2000)hist.shift()}
+function advance(T){
+ const nu=par.onD?par.nu:0,D=par.onF?par.D:0;
+ const dtmax=Math.min(D>0?0.4*dv*dv/D:1,nu>0?0.4*dv/(nu*VMAX):1,0.01);
+ let left=T;while(left>1e-12){const dt=Math.min(dtmax,left);stepPDE(dt);stepMC(dt);t+=dt;left-=dt}
+ record();
+}
+function setup(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,r.width,r.height]}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||getComputedStyle(document.body).color;
+function col(n){const e=document.createElement('span');e.style.color=`var(${n})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c}
+function draw(){
+ const [x,W,H]=setup($('cf'));
+ const ink=col('--ink'),acc=col('--acc'),line=col('--line'),drag=col('--drag');
+ const L=44,R=12,T=14,B=34,pw=W-L-R,ph=H-T-B;
+ // histogram
+ const nb=96,hb=new Float64Array(nb),bw=2*VMAX/nb;
+ for(const p of P){const k=Math.min(nb-1,Math.max(0,Math.floor((p+VMAX)/bw)));hb[k]++}
+ for(let k=0;k<nb;k++)hb[k]/=NP*bw;
+ let ymax=0.3;for(let i=0;i<N;i++)ymax=Math.max(ymax,f[i],f0[i]);for(const h of hb)ymax=Math.max(ymax,h);ymax*=1.08;
+ const X=u=>L+(u+VMAX)/(2*VMAX)*pw,Y=y=>T+ph-y/ymax*ph;
+ x.clearRect(0,0,W,H);x.font='13px Inter,sans-serif';x.fillStyle=ink;x.strokeStyle=ink;x.lineWidth=1;
+ x.beginPath();x.moveTo(L,T);x.lineTo(L,T+ph);x.lineTo(L+pw,T+ph);x.stroke();
+ for(let u=-6;u<=6;u+=2){x.fillText(String(u),X(u)-4,T+ph+16)}
+ x.fillText('v / v_th',L+pw-52,T+ph+30);x.save();x.translate(14,T+ph/2+12);x.rotate(-Math.PI/2);x.fillText('f(v,t)',0,0);x.restore();
+ x.globalAlpha=0.55;x.fillStyle=line;for(let k=0;k<nb;k++){const u=-VMAX+k*bw;x.fillRect(X(u),Y(hb[k]),pw/nb-1,T+ph-Y(hb[k]))}x.globalAlpha=1;
+ x.setLineDash([6,5]);x.strokeStyle=ink;x.beginPath();for(let i=0;i<N;i++){i?x.lineTo(X(v[i]),Y(f0[i])):x.moveTo(X(v[i]),Y(f0[i]))}x.stroke();
+ if(par.onD&&par.onF){const s2=par.D/par.nu,a=1/Math.sqrt(2*Math.PI*s2);x.setLineDash([2,4]);x.strokeStyle=drag;x.lineWidth=2;x.beginPath();for(let i=0;i<N;i++){const y=a*Math.exp(-v[i]*v[i]/(2*s2));i?x.lineTo(X(v[i]),Y(y)):x.moveTo(X(v[i]),Y(y))}x.stroke()}
+ x.setLineDash([]);x.strokeStyle=acc;x.lineWidth=3;x.beginPath();for(let i=0;i<N;i++){i?x.lineTo(X(v[i]),Y(f[i])):x.moveTo(X(v[i]),Y(f[i]))}x.stroke();
+ // moments plot
+ const [m,Wm,Hm]=setup($('cm'));const l=44,r=12,tp=10,b=26,mw=Wm-l-r,mh=Hm-tp-b;
+ m.clearRect(0,0,Wm,Hm);m.font='13px Inter,sans-serif';m.fillStyle=ink;m.strokeStyle=ink;m.lineWidth=1;
+ const tmax=Math.max(4,t),lo=-VMAX/1.5,hi=VMAX/1.5;
+ const MX=s=>l+s/tmax*mw,MY=y=>tp+mh-(y-lo)/(hi-lo)*mh;
+ m.beginPath();m.moveTo(l,tp);m.lineTo(l,tp+mh);m.lineTo(l+mw,tp+mh);m.stroke();
+ m.strokeStyle=line;m.beginPath();m.moveTo(l,MY(0));m.lineTo(l+mw,MY(0));m.stroke();
+ m.fillText('ν t',l+mw-22,tp+mh+20);m.fillText('0',l-14,MY(0)+4);m.fillText(String(Math.round(tmax)),l+mw-8,tp+mh+20);
+ const curve=(k,c)=>{m.strokeStyle=c;m.lineWidth=2.5;m.beginPath();hist.forEach((h,i)=>{const p=[MX(h[0]*(par.onD?par.nu:1)),MY(h[k])];i?m.lineTo(...p):m.moveTo(...p)});m.stroke()};
+ curve(1,drag);curve(2,col('--dif'));
+ m.fillStyle=drag;m.fillText('⟨v⟩',l+6,tp+12);m.fillStyle=col('--dif');m.fillText('variance',l+40,tp+12);
+ const [mm,vv]=moments();$('st').textContent=(t*(par.onD?par.nu:1)).toFixed(2);$('sm').textContent=mm.toFixed(2);$('sv').textContent=vv.toFixed(2);
+}
+function labels(){$('nuv').textContent='ν = '+par.nu.toFixed(2);$('ddv').textContent='D = '+par.D.toFixed(2);$('v0v').textContent='v₀ = '+par.v0.toFixed(1);$('spv').textContent='speed ×'+par.sp;
+ $('nu').disabled=!par.onD;$('dd').disabled=!par.onF}
+const bind=(id,k,fn)=>$(id).addEventListener('input',e=>{const el=e.target;par[k]=el.type==='checkbox'?el.checked:el.tagName==='SELECT'?el.value:parseFloat(el.value);labels();fn&&fn();draw()});
+bind('nu','nu');bind('dd','D');bind('onD','onD');bind('onF','onF');bind('sp','sp');
+bind('v0','v0',reset);bind('ini','ini',reset);
+$('play').addEventListener('click',()=>{run=!run;$('play').textContent=run?'Pause':'Play'});
+$('reset').addEventListener('click',reset);
+$('step').addEventListener('click',()=>{advance(0.05);draw()});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){run=false;$('play').textContent='Play'}
+function loop(){if(run){advance(0.004*par.sp);draw()}requestAnimationFrame(loop)}
+const ro=new ResizeObserver(draw);ro.observe($('cf'));
+labels();reset();loop();
+}
+</script>
+</body>
+</html>

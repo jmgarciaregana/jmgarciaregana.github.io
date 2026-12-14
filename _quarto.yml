@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - "teaching/tools/*.py"
+    - "teaching/tools/*.html"
 
 website:
   title: "José Manuel García-Regaña"
