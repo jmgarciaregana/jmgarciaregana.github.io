@@ -44,3 +44,4 @@ format:
     toc: false
     page-layout: article
     title-block-banner: true
+    include-after-body: goatcounter.html
